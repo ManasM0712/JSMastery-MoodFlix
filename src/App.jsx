@@ -90,20 +90,28 @@ const App = () => {
       <div className="pattern"/>
 
       <div className="wrapper">
-        <header>
-          <img src="./hero.png" alt="Hero Banner" />
-          <h1>Find <span className="text-gradient">Movies</span> You'll Enjoy Without the Hassle</h1>
+        <header className="animate-fade-in-down">
+          <img src="./hero.png" alt="Hero Banner" className="animate-scale-in" />
+          <h1 className="animate-fade-in-up animation-delay-100">
+            Find <span className="text-gradient">Movies</span> You'll Enjoy Without the Hassle
+          </h1>
 
-          <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+          <div className="animate-fade-in-up animation-delay-200">
+            <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+          </div>
         </header>
 
         {trendingMovies.length > 0 && (
-          <section className="trending">
+          <section className="trending animate-fade-in-up animation-delay-300">
             <h2>Trending Movies</h2>
 
             <ul>
               {trendingMovies.map((movie, index) => (
-                <li key={movie.$id}>
+                <li 
+                  key={movie.$id}
+                  className="animate-slide-in-left"
+                  style={{ animationDelay: `${index * 100}ms` }}
+                >
                   <p>{index + 1}</p>
                   <img src={movie.poster_url} alt={movie.title} />
                 </li>
@@ -112,17 +120,23 @@ const App = () => {
           </section>
         )}
 
-        <section className="all-movies">
+        <section className="all-movies animate-fade-in-up animation-delay-400">
           <h2>All Movies</h2>
 
           {isLoading ? (
             <Spinner />
           ) : errorMessage ? (
-            <p className="text-red-500">{errorMessage}</p>
+            <p className="text-red-500 animate-shake">{errorMessage}</p>
           ) : (
             <ul>
-              {movieList.map((movie) => (
-                <MovieCard key={movie.id} movie={movie} />
+              {movieList.map((movie, index) => (
+                <div 
+                  key={movie.id}
+                  className="animate-fade-in-up"
+                  style={{ animationDelay: `${index * 50}ms` }}
+                >
+                  <MovieCard movie={movie} />
+                </div>
               ))}
             </ul>
           )}
@@ -132,4 +146,4 @@ const App = () => {
   )
 }
 
-export default App
+export default App 
